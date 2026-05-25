@@ -1,0 +1,73 @@
+1. Help Menu
+     python SPS.py -h
+     python SPS.py --help
+
+
+2. Auto-detect Local Network (Ping Scan Only)
+     python SPS.py
+
+
+3. Ping Scan — Various Network Formats
+# Full CIDR
+     python SPS.py 192.168.1.0/24
+# Dotted-decimal with host IP (auto /24)
+     python SPS.py 192.168.1.5
+# Three-octet shorthand (auto /24)
+     python SPS.py 192.168.1
+# Smaller subnet
+     python SPS.py 192.168.1.0/28
+
+
+4. Ping Scan + Port Scan (Combined Mode)
+# Named profile: quick (17 common ports)
+     python SPS.py 192.168.1.0/24 -p quick
+# Named profile: web ports only
+     python SPS.py 192.168.1.0/24 -p web
+# Named profile: full (ports 1–1024)
+     python SPS.py 192.168.1.0/24 -p full
+# Single port
+     python SPS.py 192.168.1.0/24 -p 80
+# Comma-separated list
+     python SPS.py 192.168.1.0/24 -p 22,80,443
+# Port range
+     python SPS.py 192.168.1.0/24 -p 1-1024
+# Mixed list + range
+     python SPS.py 192.168.1.0/24 -p 22,80,8000-8100
+
+
+
+5. Port-Only Mode (Skip Ping, Single Host)
+# Default quick profile
+     python SPS.py --port-only 192.168.1.1
+# Web profile
+     python SPS.py --port-only 192.168.1.1 -p web
+# Full port range 1–1024
+     python SPS.py --port-only 192.168.1.1 -p full
+# Specific ports
+     python SPS.py --port-only 192.168.1.1 -p 22,80,443,3306,3389
+# Custom range
+     python SPS.py --port-only 192.168.1.1 -p 8000-8100
+
+
+6. Port-Only Mode (Skip Ping, Entire Network)
+     python SPS.py --port-only 192.168.1.0/24 -p quick
+     python SPS.py --port-only 192.168.1.0/24 -p 22,80,443
+
+
+
+7. Custom Timeout
+# Faster scan (aggressive)
+     python SPS.py --port-only 192.168.1.1 -p quick --timeout 0.2
+# Slower scan (more reliable on slow networks)
+     python SPS.py --port-only 192.168.1.1 -p full --timeout 1.5
+# Combined with network scan
+     python SPS.py 192.168.1.0/24 -p 22,80,443 --timeout 1
+
+
+8. Localhost Scan (Safe, Always Available)
+# Ping scan loopback
+     python SPS.py 127.0.0.1
+# Port scan loopback — great for testing locally running services
+     python SPS.py --port-only 127.0.0.1 -p quick
+     python SPS.py --port-only 127.0.0.1 -p full
+     python SPS.py --port-only 127.0.0.1 -p 22,80,443,5432,3306,6379,8080
